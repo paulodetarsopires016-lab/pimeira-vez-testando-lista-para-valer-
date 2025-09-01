@@ -1,0 +1,140 @@
+carinho = []
+intens=[]
+
+
+
+
+def adicionar_its():
+    
+    quant_ints= int(input("quantidade de intens?"))
+    for i in range(quant_ints):
+        nom_int= input("nome do intem")
+        
+        valor_int= float(input("preço"))
+        intens.append(nom_int)
+        carinho.append(valor_int)
+    print("finalização, concluída.") 
+    return carinho,intens
+    
+def tt_compra(carinho):
+    
+    soma=sum(float (i)for i in carinho)
+    print(f"total da compra\n{soma}")
+    return soma
+    
+    
+def intens_tt(intens):
+    print(f"itens:\n{intens}")
+
+
+def  averiguir(carinho):
+    if len(carinho) == 0:
+        return False
+    else:
+        return True
+
+
+
+    
+    
+def desconto(soma,carinho):
+    if averiguir(carinho) == True:
+            if  soma >= 100:
+               dest= soma* 0.12
+               soma-=dest
+               print("DESCONTO DE 12%\naplicado.")
+            elif soma > 500:
+               dest =soma * 0.50
+               soma-= dest
+               print("desconto de 50 %\naplicado.")
+            elif soma < 100:
+               print("sem desconto.")
+        
+    else:
+        print("Não há nada!")
+    return soma
+def finaliza_comp(soma,carinho):
+    print(f"total do carinho: {soma}")
+    if averiguir(carinho) == True:
+        while True:
+            nota= float(input("insira o valor: "))
+            if nota > soma:
+                troco=  nota-soma
+                if troco > 0:
+                    print(f"troco: {troco}")
+                else:
+                    print("pagamento realizado com sucessso.")
+                    
+            elif nota < soma:
+                print("adicione um valor maior.")
+            else:
+                print("valores negativos não são permitidos.")
+            
+            print("volte sempre.") 
+            break
+    else:
+        print("Não há nada na lista.")  
+
+
+
+
+
+from menloja import*
+
+
+while True:
+
+    print("1-adionar produtos\n2-ver itens\n3-calcular total da compra\n4-aplicar desconto.\n5-finalizar compra(pagar.)\n0-sair.")
+    selec= int(input("-->"))
+    match selec:
+     case 1:
+        intens,carinho=adicionar_its()
+     case 2:
+        intens_tt(intens)
+     case 3:
+        tt_compra(carinho)
+     case 4:
+        carinho=desconto(carinho)
+     case 5:
+        finaliza_comp(carinho)
+     case 0:
+        print("ACABOU!\nVAI SER FUDER!")
+        break
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        
+ 
